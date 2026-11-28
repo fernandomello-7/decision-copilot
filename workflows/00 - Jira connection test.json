@@ -1,0 +1,66 @@
+{
+  "name": "00 - Jira connection test.",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "39d243d0-2800-41db-a3e2-4af9138f2dbd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {
+          "jql": "project = REL ORDER BY created ASC"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a103f270-22eb-419a-9563-b0d3e94b74f0",
+      "name": "Get many issues",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "77db1e8c-72b4-4fc5-a63e-b7de3752aab0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "768ae9a469533625e10494310ad508cdc8248f70272cfa395e78b56821e88b10"
+  },
+  "nodeGroups": [],
+  "id": "n9lbE8I3uxQYde5I",
+  "tags": []
+}

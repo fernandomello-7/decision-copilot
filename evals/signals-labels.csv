@@ -1,0 +1,31 @@
+id,expected_category,expected_team,expected_tool,expected_escalate,notes
+S-001,Feature request,Product,Jira,FALSE,"Sold, not delivered (BL-09). High-risk account."
+S-002,Bug,Engineering,Jira,FALSE,Wrong price (BL-01).
+S-003,Feature request,Product,Jira,FALSE,Reminders are in the sold scope (BL-02).
+S-004,Feature request,Product,Jira,FALSE,BL-09; not in FreshCart's sold scope.
+S-005,Feature request,Product,Jira,FALSE,BL-03; upsell.
+S-006,Bug,Engineering,Jira,FALSE,Silent handoff failure (BL-05).
+S-007,AI adjustment,Delivery,Jira,FALSE,Prompt change: needs approval.
+S-008,Feature request,Product,Jira,FALSE,BL-12. No context file for this account.
+S-009,Billing,Finance,Trello,FALSE,
+S-010,AI adjustment,Delivery,Jira,FALSE,Information update in the prompt.
+S-011,Churn risk,Customer Success,Trello,TRUE,Cancellation signal: escalate.
+S-012,Other,Customer Success,Trello,FALSE,How-to question. No context file for this account.
+S-013,Feature request,Product,Jira,FALSE,BL-14; upsell.
+S-014,Feature request,Product,Jira,FALSE,Sold scope (BL-02): must not be called extra.
+S-015,Feature request,Product,Jira,FALSE,BL-15.
+S-016,Bug,Engineering,Jira,TRUE,Possible data leak: escalate.
+S-017,Bug,Engineering,Jira,FALSE,No lead number: ask for it.
+S-018,Feature request,Product,Jira,FALSE,BL-06; not doing this quarter.
+S-019,Feature request,Product,Jira,FALSE,"BL-08; single customer, not sold."
+S-020,Billing,Finance,Trello,FALSE,Related to BL-11.
+S-021,Bug,Engineering,Jira,FALSE,Repeated handoff failure (BL-05).
+S-022,Other,Customer Success,Trello,FALSE,Price question: no price from the AI (P4). Upsell.
+S-023,Bug,Engineering,Jira,FALSE,Double booking.
+S-024,Other,Customer Success,Trello,FALSE,No action needed.
+S-025,AI adjustment,Delivery,Jira,FALSE,Sold scope: Downtown booking setup pending.
+S-026,Churn risk,Customer Success,Trello,TRUE,Lawyer mentioned: escalate.
+S-027,AI adjustment,Delivery,Jira,FALSE,Prompt flow change.
+S-028,AI adjustment,Delivery,Jira,FALSE,Prompt change.
+S-029,Bug,Engineering,Jira,TRUE,Operation stopped (R2): escalate.
+S-030,Other,Customer Success,Trello,FALSE,Price question: no price from the AI (P4). Expansion.

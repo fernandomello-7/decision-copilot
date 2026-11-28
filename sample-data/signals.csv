@@ -1,0 +1,31 @@
+id,received_at,customer,author,message
+S-001,2026-11-04 09:12,UrbanThreads,Sam (founder),"hey, any ETA on the order status thing? customers keep asking where is my order and the bot just says it doesnt know"
+S-002,2026-11-10 14:03,BrightSmile Dental Group,Mia (front desk),"the bot told a patient teeth whitening is $250, its $320 since october. second time this month"
+S-003,2026-11-11 10:20,Vida Family Clinic,Carla (manager),Can the assistant send a reminder the day before? we had 9 no shows this week
+S-004,2026-11-12 16:45,FreshCart Market,Leo (operations),"customers want to check order status on whatsapp, is that possible?"
+S-005,2026-11-12 17:02,Harbor Homes Realty,Jake (operations),Leads are landing in HubSpot great. Could the stage update back in Relaya when our agents move a deal? Right now the bot keeps asking qualified people the same questions
+S-006,2026-11-13 08:30,Nova Realty,Priya (broker),weekend leads got lost again. bot said an agent will contact you and nobody got notified
+S-007,2026-11-13 09:15,BrightSmile Dental Group,Dr. Alan Cho (owner),Can the bot use a warmer tone? It sounds robotic with our older patients
+S-008,2026-11-14 11:40,Lumen Lingua,Sofia (director),"We'd love the bot to answer in Spanish too, a lot of our students are from Colombia"
+S-009,2026-11-14 15:22,FreshCart Market,Ana (finance),we were charged twice for the payments add-on this month. pls check
+S-010,2026-11-15 10:05,Vida Family Clinic,Carla (manager),"the bot is saying we open at 8 on saturdays, we open at 9"
+S-011,2026-11-16 19:48,BrightSmile Dental Group,Dr. Alan Cho (owner),honestly this price thing is embarrassing. if it happens again we will look at other options
+S-012,2026-11-17 09:00,Summit Prep Academy,Mark (coordinator),how do I add a new course to the bot's answers?
+S-013,2026-11-17 13:30,Harbor Homes Realty,Jake (operations),Could we get a score on each lead so agents call the hot ones first?
+S-014,2026-11-18 08:55,Vida Family Clinic,Carla (manager),"following up on the reminders, this was part of what your sales guy showed us in september"
+S-015,2026-11-18 12:10,Nova Realty,Priya (broker),customers send audio and the bot ignores it 🙄
+S-016,2026-11-18 16:00,FreshCart Market,Leo (operations),the bot sent a payment link to the wrong customer!! a lady got someone else's order total and name
+S-017,2026-11-19 10:30,BrightSmile Dental Group,Mia (front desk),"a patient said the bot didnt let her talk to a person, she had to call"
+S-018,2026-11-19 11:00,Lumen Lingua,Sofia (director),Any plans for Instagram? half our leads come from there
+S-019,2026-11-20 09:20,BrightSmile Dental Group,Dr. Alan Cho (owner),can you put our logo and colors in the dashboard? the team finds it confusing
+S-020,2026-11-20 14:45,FreshCart Market,Ana (finance),can I download our invoices somewhere? our accountant needs them
+S-021,2026-11-21 08:10,Nova Realty,Priya (broker),2 more leads lost saturday night. this is the 3rd weekend. lead numbers +1 305 555 0142 and +1 305 555 0199
+S-022,2026-11-21 15:30,Harbor Homes Realty,Jake (operations),what would it cost to add the two-way sync? happy to pay if it's reasonable
+S-023,2026-11-22 10:00,Vida Family Clinic,Carla (manager),the bot booked 2 patients in the same slot on tuesday
+S-024,2026-11-23 13:15,Summit Prep Academy,Mark (coordinator),"thanks, the new course is showing now 👍"
+S-025,2026-11-24 09:40,BrightSmile Dental Group,Mia (front desk),"downtown location still can't book through the bot, when will that be ready?"
+S-026,2026-11-24 17:20,FreshCart Market,Leo (operations),if the payment link issue happens again we'll have to talk to our lawyer
+S-027,2026-11-25 11:05,Lumen Lingua,Sofia (director),can the bot offer a free trial class when someone asks about prices?
+S-028,2026-11-25 16:30,Nova Realty,Priya (broker),pls make the bot stop saying as an AI... clients hate it
+S-029,2026-11-26 08:45,Harbor Homes Realty,Jake (operations),quick one: is the API down? no leads since 7am
+S-030,2026-11-26 09:10,Vida Family Clinic,Carla (manager),how much would it be to add a second clinic location?

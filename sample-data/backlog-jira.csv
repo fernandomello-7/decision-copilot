@@ -1,0 +1,101 @@
+"Summary","Issue Type","Labels","Description"
+"[BL-01] Live price lookup: agent reads prices from the price table, not the prompt","Story","ai-quality","Backlog ID: BL-01
+Requested by: BrightSmile Dental Group; Vida Family Clinic; FreshCart Market
+Effort: 5 points
+
+The agent quoted outdated prices 3 times in 30 days at BrightSmile because prices live in prompt text. Prices must come from the source data (Principle P4)."
+"[BL-02] Appointment reminders 24 hours before the visit","Story","clinics","Backlog ID: BL-02
+Requested by: Vida Family Clinic (sold, not delivered); BrightSmile Dental Group
+Effort: 5 points
+
+Clinics report high no-show rates. Reminders were promised to Vida in the September sales call."
+"[BL-03] HubSpot two-way sync of lead stage","Story","integrations","Backlog ID: BL-03
+Requested by: Harbor Homes Realty; Nova Realty
+Effort: 8 points
+
+Agents move deals in HubSpot, but the AI keeps asking qualified leads the same questions. Not in Harbor Homes' sold scope (upsell opportunity)."
+"[BL-04] Integration template library for no-code delivery","Story","delivery","Backlog ID: BL-04
+Requested by: Internal: Delivery team
+Effort: 8 points
+
+Reusable n8n/Make templates so solutions engineers deliver common integrations without engineering."
+"[BL-05] Handoff alert when a customer asks for a human","Story","handoff","Backlog ID: BL-05
+Requested by: BrightSmile Dental Group; Nova Realty; FreshCart Market
+Effort: 3 points
+
+Notify the team inbox and the on-call agent on WhatsApp when the AI hands off. Today the handoff fails silently after hours."
+"[BL-06] Instagram DM channel","Story","channels","Backlog ID: BL-06
+Requested by: Lumen Lingua; UrbanThreads
+Effort: 13 points
+
+Customers want the same agent on Instagram DMs."
+"[BL-07] Automatic deletion of conversation data after the retention period and on request","Story","compliance","Backlog ID: BL-07
+Requested by: Internal: Legal and compliance
+Effort: 5 points
+
+Required to meet privacy laws (LGPD, GDPR). Today deletion is manual and takes up to 10 days."
+"[BL-08] Custom logo and colors in the BrightSmile dashboard","Story","dashboard","Backlog ID: BL-08
+Requested by: BrightSmile Dental Group
+Effort: 3 points
+
+The clinic team finds the dashboard confusing and wants their own branding. Not in the sold scope."
+"[BL-09] Order status lookup via Shopify","Story","integrations","Backlog ID: BL-09
+Requested by: UrbanThreads (sold, not delivered); FreshCart Market
+Effort: 5 points
+
+Answer 'where is my order' questions with live Shopify data. Sold to UrbanThreads in August; pending since October."
+"[BL-10] Prompt version history and one-click rollback","Story","delivery","Backlog ID: BL-10
+Requested by: Internal: Delivery team
+Effort: 5 points
+
+Solutions engineers cannot see who changed a prompt or roll back a bad change, which slows AI adjustments."
+"[BL-11] Invoices and payment link in the customer portal","Story","billing","Backlog ID: BL-11
+Requested by: FreshCart Market
+Effort: 3 points
+
+Customers ask Finance for invoices by WhatsApp; let them download invoices themselves."
+"[BL-12] Spanish replies","Story","languages","Backlog ID: BL-12
+Requested by: Lumen Lingua
+Effort: 8 points
+
+Detect the contact's language and reply in Spanish."
+"[BL-13] Onboarding checklist with deadlines in the customer portal","Story","onboarding","Backlog ID: BL-13
+Requested by: Internal: Customer Success and Delivery
+Effort: 5 points
+
+A shared checklist with dates so new accounts go live faster and both sides see what is pending."
+"[BL-14] Lead scoring for real estate leads","Story","real-estate","Backlog ID: BL-14
+Requested by: Harbor Homes Realty
+Effort: 5 points
+
+Score each lead so agents call the hottest ones first. Not in the sold scope (upsell opportunity)."
+"[BL-15] Voice note transcription","Story","ai-quality","Backlog ID: BL-15
+Requested by: BrightSmile Dental Group; Vida Family Clinic; Nova Realty; FreshCart Market
+Effort: 8 points
+
+Contacts send audio messages and the agent ignores them."
+"[BL-16] Usage drop alert for Customer Success","Story","analytics","Backlog ID: BL-16
+Requested by: Internal: Customer Success
+Effort: 3 points
+
+Alert the CSM when an account's usage drops 30% or more in 4 weeks."
+"[BL-17] In-portal upgrade offer from Growth to Scale","Story","growth","Backlog ID: BL-17
+Requested by: Internal: Customer Success and Sales
+Effort: 3 points
+
+Show an upgrade offer when a Growth account reaches its usage limit."
+"[BL-18] Broadcast campaigns to opted-in contacts","Story","campaigns","Backlog ID: BL-18
+Requested by: Summit Prep Academy; Lumen Lingua
+Effort: 8 points
+
+Send approved template messages to opted-in contact lists."
+"[BL-19] Google Calendar sync","Story","integrations","Backlog ID: BL-19
+Requested by: (not recorded)
+Effort: (not estimated)
+
+Sync bookings with Google Calendar."
+"[BL-20] Dark mode in the agent console","Story","console","Backlog ID: BL-20
+Requested by: (not recorded)
+Effort: 2 points
+
+Dark theme for the agent console."
