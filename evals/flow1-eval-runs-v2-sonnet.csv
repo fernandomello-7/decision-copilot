@@ -1,0 +1,332 @@
+run,model,key,backlog_id,score,override,needs_info,rationale
+run-34,claude-sonnet-5-5,REL-7,BL-07,39,R1,FALSE,"AI Score: 39/100 (Strategic 12 · Customer 8 · Principles 8 · Effort 11)
+Override: R1 (Decision Rules §1)
+Why: Privacy-law compliance (LGPD/GDPR) is an R1 hard override, so it ranks first whatever the score. Deletion is manual and takes up to 10 days today, and it is an internal Legal request with an indirect effect on all customers.
+Sources: Decision Rules: R1; Decision Rules: §1; Backlog: REL-7
+Confidence: medium
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-1,BL-01,92,,FALSE,"AI Score: 92/100 (Strategic 38 · Customer 28 · Principles 15 · Effort 11)
+Why: Fixes the root cause of BrightSmile's wrong whitening price quoted twice (High risk, $2,400 MRR, renewal Feb 15), and also serves Vida ($790) and FreshCart ($990), about $4,180 combined. It supports the clinics churn KR and Principles P1 and P4, because the agent reads prices from prompt text instead of the price table.
+Sources: Strategy & OKRs: O1-KR1.1; Customer Context Files: BrightSmile Dental Group; Customer Context Files: Vida Family Clinic; Customer Context Files: FreshCart Market; Principles: P1; Principles: P4; Decision Rules: R3
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-5,BL-05,89,,FALSE,"AI Score: 89/100 (Strategic 34 · Customer 27 · Principles 15 · Effort 13)
+Why: The silent handoff failure cost Nova Realty three leads on after-hours weekends and is an open item for BrightSmile (High risk, $2,400). Three accounts (about $4,180 MRR) need it, it directly addresses the 'missed handoffs' churn driver, and it is only 3 points.
+Sources: Customer Context Files: Nova Realty; Customer Context Files: BrightSmile Dental Group; Strategy & OKRs: Strategy for 2027; Strategy & OKRs: O1-KR1.1; Principles: P1; Decision Rules: R3
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-9,BL-09,86,,FALSE,"AI Score: 86/100 (Strategic 32 · Customer 30 · Principles 13 · Effort 11)
+Why: Order status was sold to UrbanThreads in August and has been pending since October. The account is High risk ($2,100 MRR, usage down 42%, renewal Jan 5), and FreshCart ($990) also asks. It supports the retention strategy and Principle P5, though it is not tied to a Q1 KR.
+Sources: Customer Context Files: UrbanThreads; Customer Context Files: FreshCart Market; Strategy & OKRs: Strategy for 2027; Principles: P5; Decision Rules: R3
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-2,BL-02,82,,FALSE,"AI Score: 82/100 (Strategic 34 · Customer 24 · Principles 13 · Effort 11)
+Why: Reminders were promised in Vida's Sept 3 sales call and are sold but not delivered (second request, renewal Jan 10, Medium risk, $790 MRR). They target the no-show criterion in the clinics segment, and BrightSmile also asks.
+Sources: Customer Context Files: Vida Family Clinic; Strategy & OKRs: O1-KR1.1; Principles: P5; Customer Portfolio: churn risk definitions
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-21,A-002,72,,TRUE,"AI Score: 72/100 (Strategic 36 · Customer 24 · Principles 12 · Effort 0)
+Why: This is a follow-up action for BrightSmile (High risk, $2,400 MRR) to get the case number for the wrong-price conversation and prioritise REL-1. It has no effort estimate and its engineering work is already scored as REL-1, so it is not counted again in the sprint.
+Sources: Decision Rules: §7; Decision Rules: §4; Customer Context Files: BrightSmile Dental Group; Strategy & OKRs: O1-KR1.1
+Needs info: Effort estimate (no points given), Confirmation of whether this is a separate deliverable or a task under REL-1 (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-13,BL-13,69,,FALSE,"AI Score: 69/100 (Strategic 36 · Customer 11 · Principles 11 · Effort 11)
+Why: A shared onboarding checklist with dates directly supports KR1.2, getting new clinic accounts live within 14 days (61% today, target 90%). It is an internal Customer Success and Delivery request, so the customer effect is indirect.
+Sources: Strategy & OKRs: O1-KR1.2; Principles: P7
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-10,BL-10,66,,FALSE,"AI Score: 66/100 (Strategic 34 · Customer 10 · Principles 11 · Effort 11)
+Why: Prompt history and one-click rollback speed up AI adjustments, which is KR3.2 (median 5 days to 2 days). It is an internal Delivery request with an indirect customer effect.
+Sources: Strategy & OKRs: O3-KR3.2; Principles: P7; Principles: P1
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-4,BL-04,65,,FALSE,"AI Score: 65/100 (Strategic 36 · Customer 11 · Principles 11 · Effort 7)
+Why: Reusable no-code templates support KR3.1 (integrations without engineering from 40% to 70%) and the 'scale delivery without hiring' strategy. At 8 points it is large for an indirect internal benefit.
+Sources: Strategy & OKRs: O3-KR3.1; Strategy & OKRs: Strategy for 2027; Team Capacity: Sprint 25
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-16,BL-16,64,,FALSE,"AI Score: 64/100 (Strategic 30 · Customer 12 · Principles 9 · Effort 13)
+Why: A usage-drop alert matches the High-risk trigger (a drop of 30% or more); UrbanThreads fell 42% in 6 weeks with no recorded reply to the founder. It is an internal CS request, so the customer effect is indirect, and it is cheap at 3 points.
+Sources: Customer Portfolio: churn risk definitions; Customer Context Files: UrbanThreads; Strategy & OKRs: Strategy for 2027
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-17,BL-17,62,,FALSE,"AI Score: 62/100 (Strategic 30 · Customer 9 · Principles 10 · Effort 13)
+Why: An in-portal Growth-to-Scale offer supports KR2.2 (15 upgrades) and NRR growth (KR2.1), and costs only 3 points. It is an internal Sales and CS request, so the customer effect is indirect.
+Sources: Strategy & OKRs: O2-KR2.2; Strategy & OKRs: O2-KR2.1; Customer Portfolio: Plans
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-3,BL-03,54,,FALSE,"AI Score: 54/100 (Strategic 24 · Customer 14 · Principles 9 · Effort 7)
+Why: Harbor Homes (Low risk, $1,900) is open to paying for two-way sync, which helps expansion revenue (KR2.1), and Nova ($790, Medium) also asks. It is not in Harbor's sold scope and neither account is in a high-risk state, and 8 points is a large effort.
+Sources: Customer Context Files: Harbor Homes Realty; Strategy & OKRs: O2-KR2.1; Principles: P5
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-15,BL-15,47,,FALSE,"AI Score: 47/100 (Strategic 12 · Customer 20 · Principles 8 · Effort 7)
+Why: Four accounts (BrightSmile, Vida, Nova, FreshCart; about $4,970 MRR combined) ask for voice-note transcription. It is not tied to a Q1 KR and costs 8 points. It is treated as a message feature rather than the excluded voice-calls channel.
+Sources: Customer Context Files: BrightSmile Dental Group; Customer Context Files: Vida Family Clinic; Customer Context Files: Nova Realty; Customer Context Files: FreshCart Market; Strategy & OKRs: Not doing
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-11,BL-11,40,,FALSE,"AI Score: 40/100 (Strategic 8 · Customer 12 · Principles 7 · Effort 13)
+Why: Only FreshCart (Medium risk, $990) requests self-service invoices; it was double charged in November and mentioned a lawyer. The item is cheap (3 points) but does not fix the payment-link incident and is not tied to a Q1 KR.
+Sources: Customer Context Files: FreshCart Market; Principles: P3; Decision Rules: §6
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-14,BL-14,37,,FALSE,"AI Score: 37/100 (Strategic 14 · Customer 8 · Principles 4 · Effort 11)
+Why: Only Harbor Homes (Low risk, $1,900) asks, and it is an upsell outside the sold scope. Under Principle P3 a single-account request waits.
+Sources: Customer Context Files: Harbor Homes Realty; Principles: P3; Strategy & OKRs: Not doing
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-18,BL-18,33,,FALSE,"AI Score: 33/100 (Strategic 10 · Customer 10 · Principles 6 · Effort 7)
+Why: Summit Prep Academy and Lumen Lingua together are about $1,089 MRR (the $10,059 total minus the six accounts with context files), and neither is high risk, since the two high-risk accounts total $4,500. It is not tied to a Q1 KR and costs 8 points.
+Sources: Customer Portfolio: Totals; Customer Portfolio: churn risk definitions; Customer Context Files: BrightSmile Dental Group; Customer Context Files: UrbanThreads
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-8,BL-08,26,,FALSE,"AI Score: 26/100 (Strategic 3 · Customer 8 · Principles 2 · Effort 13)
+Why: Custom branding for BrightSmile is a single-account feature that was not sold, which conflicts with 'Not doing' (single-customer features) and Principle P3. It does not address BrightSmile's real issue, the wrong prices.
+Sources: Strategy & OKRs: Not doing; Principles: P3; Customer Context Files: BrightSmile Dental Group
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-12,BL-12,24,,TRUE,"AI Score: 24/100 (Strategic 6 · Customer 6 · Principles 5 · Effort 7)
+Why: Only Lumen Lingua requests Spanish replies, and its individual MRR and churn risk are not in the Customer Portfolio extract provided (only totals). It is not tied to a Q1 KR and costs 8 points.
+Sources: Customer Portfolio: Totals; Principles: P3; Decision Rules: §4
+Needs info: Lumen Lingua's individual MRR and churn risk (its Customer Portfolio row is not in the provided text) (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-20,BL-20,20,,TRUE,"AI Score: 20/100 (Strategic 2 · Customer 0 · Principles 3 · Effort 15)
+Why: No requester is recorded and the item is not tied to any Q1 OKR, so there is no customer impact to score. It is cheap at 2 points but has no evidence of value.
+Sources: Decision Rules: §4; Strategy & OKRs: OKRs
+Needs info: Requesting customers, Customer impact (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-6,BL-06,12,,FALSE,"AI Score: 12/100 (Strategic 0 · Customer 10 · Principles 2 · Effort 0)
+Why: Instagram DM is a new channel on the 'Not doing this quarter' list, and it was not sold to UrbanThreads. At 13 points it must be split before it can enter any sprint.
+Sources: Strategy & OKRs: Not doing; Customer Context Files: UrbanThreads; Team Capacity: Sprint 25
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-34,claude-sonnet-5-5,REL-19,BL-19,8,,TRUE,"AI Score: 8/100 (Strategic 5 · Customer 0 · Principles 3 · Effort 0)
+Why: No requester and no effort estimate are recorded, so impact and effort cannot be assessed and are not guessed.
+Sources: Decision Rules: §4
+Needs info: Requesting customers, Customer impact, Effort estimate (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-7,BL-07,37,R1,FALSE,"AI Score: 37/100 (Strategic 12 · Customer 10 · Principles 5 · Effort 10)
+Override: R1 (Decision Rules §1)
+Why: Automatic deletion is needed to meet LGPD/GDPR, and deletion is manual today and takes up to 10 days, so it is a privacy and compliance item that ranks first whatever its score. No OKR covers it, and the customer impact is indirect (internal request from Legal and compliance).
+Sources: Decision Rules: R1; Decision Rules: §1
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-5,BL-05,90,R2,FALSE,"AI Score: 90/100 (Strategic 34 · Customer 28 · Principles 15 · Effort 13)
+Override: R2 (Decision Rules §1)
+Why: Nova Realty's after-hours handoff fails silently and leads were lost on three weekends, which counts as leads not arriving (an operation-stopping incident). BrightSmile (High risk, $2,400), Nova ($790) and FreshCart ($990) all asked for it, and it costs 3 points.
+Sources: Customer Context Files: Nova Realty; Decision Rules: §6; Decision Rules: R2; Customer Context Files: BrightSmile Dental Group; Principles: P1; Strategy & OKRs: O1-KR1.1
+Confidence: medium
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-1,BL-01,91,,FALSE,"AI Score: 91/100 (Strategic 38 · Customer 28 · Principles 15 · Effort 10)
+Why: BrightSmile (High risk, $2,400, renewal Feb 15) had a wrong whitening price quoted twice because the agent reads prices from prompt text, and Vida and FreshCart also requested it (about $4,180 MRR combined). It is the root-cause fix for visible price mistakes in clinics (O1-KR1.1) and enforces P4, at 5 points.
+Sources: Customer Context Files: BrightSmile Dental Group; Strategy & OKRs: O1-KR1.1; Principles: P4; Principles: P1; Decision Rules: R3
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-2,BL-02,84,,FALSE,"AI Score: 84/100 (Strategic 36 · Customer 26 · Principles 12 · Effort 10)
+Why: Reminders were promised to Vida Family Clinic in the Sept 3 sales call and are not delivered (second request Nov 18, renewal Jan 10, no-show target 18% to 12%). BrightSmile (High risk, $2,400) also asked, and it supports the clinic no-show success criteria.
+Sources: Customer Context Files: Vida Family Clinic; Principles: P5; Strategy & OKRs: O1-KR1.1; Customer Portfolio: success criteria by segment
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-9,BL-09,82,,FALSE,"AI Score: 82/100 (Strategic 31 · Customer 29 · Principles 12 · Effort 10)
+Why: Order status was sold to UrbanThreads in August and has been pending since October. The account is High risk ($2,100, renewal Jan 5, usage down 42% in 6 weeks), and FreshCart also asked but it is not in its sold scope.
+Sources: Customer Context Files: UrbanThreads; Customer Context Files: FreshCart Market; Principles: P5; Decision Rules: R3; Strategy & OKRs: O2-KR2.1
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-13,BL-13,64,,FALSE,"AI Score: 64/100 (Strategic 34 · Customer 10 · Principles 10 · Effort 10)
+Why: A shared onboarding checklist with dates targets KR1.2, where only 61% of new clinic accounts go live within 14 days against a 90% goal. The customer effect is indirect (internal request from Customer Success and Delivery), and it supports P7 by keeping pending items out of chats.
+Sources: Strategy & OKRs: O1-KR1.2; Principles: P7
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-16,BL-16,64,,FALSE,"AI Score: 64/100 (Strategic 30 · Customer 12 · Principles 9 · Effort 13)
+Why: A usage-drop alert for CSMs supports the retention strategy; a usage drop of 30% or more is a High-risk signal, and UrbanThreads is down 42% in 6 weeks with its group silent. It is an internal request, so customer impact is indirect, and it costs only 3 points.
+Sources: Customer Portfolio: churn risk definitions; Customer Context Files: UrbanThreads; Strategy & OKRs: Strategy for 2027
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-10,BL-10,63,,FALSE,"AI Score: 63/100 (Strategic 34 · Customer 9 · Principles 10 · Effort 10)
+Why: Prompt history and one-click rollback speed up AI adjustments, which KR3.2 wants cut from 5 days to 2 days. It is an internal Delivery request, so customer impact is indirect, and rollback of a bad change supports P1.
+Sources: Strategy & OKRs: O3-KR3.2; Principles: P1
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-21,A-002,62,,TRUE,"AI Score: 62/100 (Strategic 30 · Customer 22 · Principles 10 · Effort 0)
+Why: This approved action item asks Mia for the case number of BrightSmile's wrong-price conversation and prioritises REL-1 with a delivery date. It follows the case-number rule, but it has no effort estimate, and the engineering work is already counted in REL-1, so it is not added to the sprint.
+Sources: Decision Rules: §7; Customer Context Files: BrightSmile Dental Group; Strategy & OKRs: O1-KR1.1
+Needs info: effort estimate (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-17,BL-17,61,,FALSE,"AI Score: 61/100 (Strategic 34 · Customer 8 · Principles 6 · Effort 13)
+Why: An in-portal Growth-to-Scale offer supports KR2.2 (15 upgrades) and net revenue retention, at 3 points. It is an internal request from Customer Success and Sales and the documents name no affected account, so impact is low.
+Sources: Strategy & OKRs: O2-KR2.2; Strategy & OKRs: O2-KR2.1
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-4,BL-04,59,,FALSE,"AI Score: 59/100 (Strategic 36 · Customer 10 · Principles 9 · Effort 4)
+Why: Reusable n8n/Make templates push integrations without engineering toward KR3.1 (40% to 70%). It is an internal Delivery request, so customer impact is indirect, and at 8 points it is the largest single piece that fits.
+Sources: Strategy & OKRs: O3-KR3.1; Strategy & OKRs: Strategy for 2027; Team Capacity: Sprint 25
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-15,BL-15,52,,FALSE,"AI Score: 52/100 (Strategic 18 · Customer 22 · Principles 8 · Effort 4)
+Why: Four accounts asked for voice note transcription (BrightSmile, Vida, Nova, FreshCart, about $4,970 MRR combined), but no OKR names it. At 8 points it would use almost half of the sprint.
+Sources: Customer Context Files: Vida Family Clinic; Customer Context Files: Nova Realty; Customer Context Files: FreshCart Market; Principles: P3; Team Capacity: Sprint 25
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-3,BL-03,48,,FALSE,"AI Score: 48/100 (Strategic 22 · Customer 14 · Principles 8 · Effort 4)
+Why: Harbor Homes (Low risk, $1,900) is an upsell opportunity and open to paying, and Nova ($790, Medium) also requested it. It can feed expansion revenue (KR2.1), but it is not in Harbor's sold scope and costs 8 points.
+Sources: Customer Context Files: Harbor Homes Realty; Customer Context Files: Nova Realty; Strategy & OKRs: O2-KR2.1; Principles: P5
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-11,BL-11,45,,FALSE,"AI Score: 45/100 (Strategic 12 · Customer 14 · Principles 6 · Effort 13)
+Why: FreshCart (Medium risk, $990) asked for self-service invoices after a double charge and a lawyer mention, but the portal fix does not resolve the double charge or the payment-link incident. It is a single requester and costs 3 points.
+Sources: Customer Context Files: FreshCart Market; Principles: P3
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-14,BL-14,33,,FALSE,"AI Score: 33/100 (Strategic 12 · Customer 8 · Principles 3 · Effort 10)
+Why: Only Harbor Homes (Low risk, $1,900) asked for lead scoring, and it is an upsell outside the sold scope. It is a single-account request with limited OKR link.
+Sources: Customer Context Files: Harbor Homes Realty; Principles: P3; Strategy & OKRs: Not doing
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-18,BL-18,30,,FALSE,"AI Score: 30/100 (Strategic 10 · Customer 10 · Principles 6 · Effort 4)
+Why: Summit Prep Academy and Lumen Lingua asked for broadcasts. The portfolio excerpt gives only totals, so the two accounts together hold about $1,089 MRR and neither is High risk (the $4,500 at risk is BrightSmile plus UrbanThreads). No OKR covers it, and it costs 8 points.
+Sources: Customer Portfolio: totals; Strategy & OKRs: O2-KR2.1
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-8,BL-08,27,,FALSE,"AI Score: 27/100 (Strategic 2 · Customer 10 · Principles 2 · Effort 13)
+Why: Custom branding for BrightSmile's dashboard is not in the sold scope and is a single-customer feature, which the quarter excludes. The account is High risk, but its real issues are wrong prices and handoff, not branding.
+Sources: Strategy & OKRs: Not doing; Customer Context Files: BrightSmile Dental Group; Principles: P3
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-12,BL-12,21,,FALSE,"AI Score: 21/100 (Strategic 8 · Customer 6 · Principles 3 · Effort 4)
+Why: Only Lumen Lingua asked for Spanish replies and no OKR covers it. Its individual MRR is not in the portfolio excerpt, which gives only totals, so the impact score is conservative, and it costs 8 points.
+Sources: Customer Portfolio: totals; Principles: P3; Team Capacity: Sprint 25
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-20,BL-20,14,,TRUE,"AI Score: 14/100 (Strategic 0 · Customer 0 · Principles 0 · Effort 14)
+Why: Dark mode has no recorded requester and no link to any OKR, so only its small 2-point effort earns a score. Requesting customers and expected impact are missing.
+Sources: Decision Rules: §4
+Needs info: requesting customers, customer impact (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-6,BL-06,10,,FALSE,"AI Score: 10/100 (Strategic 0 · Customer 8 · Principles 2 · Effort 0)
+Why: Instagram DM is a new channel, which is on the 'Not doing this quarter' list. UrbanThreads' Instagram is not sold, and at 13 points the item would need to be split before any sprint.
+Sources: Strategy & OKRs: Not doing; Customer Context Files: UrbanThreads; Principles: P5; Team Capacity: Sprint 25
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-35,claude-sonnet-5-5,REL-19,BL-19,5,,TRUE,"AI Score: 5/100 (Strategic 5 · Customer 0 · Principles 0 · Effort 0)
+Why: Google Calendar sync has no requesting customers, no impact described and no effort estimate, so it cannot be scored fairly. Only a small strategic credit is given because booking is part of the clinic success criteria.
+Sources: Decision Rules: §4; Customer Portfolio: success criteria by segment
+Needs info: requesting customers, customer impact, effort estimate (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-7,BL-07,45,R1,FALSE,"AI Score: 45/100 (Strategic 15 · Customer 12 · Principles 8 · Effort 10)
+Override: R1 (Decision Rules §1)
+Why: Automatic deletion is needed to meet LGPD/GDPR, and today it is manual and takes up to 10 days, so R1 ranks it first whatever its score. It is an internal request (Legal and compliance), so its customer impact is indirect and capped.
+Sources: Decision Rules: R1; Decision Rules: §1; Backlog: REL-7
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-1,BL-01,91,,FALSE,"AI Score: 91/100 (Strategic 38 · Customer 28 · Principles 15 · Effort 10)
+Why: Fixes the root cause of BrightSmile's wrong whitening price (quoted twice; High risk, $2,400 MRR, renewal Feb 15), and Vida ($790) and FreshCart ($990) also asked. It directly serves the clinic churn KR and Principle P4, which says prices come from source data.
+Sources: Strategy & OKRs: O1-KR1.1; Customer Context Files: BrightSmile Dental Group; Principles: P4; Principles: P1
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-5,BL-05,90,,FALSE,"AI Score: 90/100 (Strategic 36 · Customer 27 · Principles 14 · Effort 13)
+Why: Nova Realty lost leads on three weekends because the after-hours handoff fails silently, and BrightSmile (High risk) and FreshCart also asked; the strategy names missed handoffs as a churn cause. I did not apply R2, because the agent is live and only the handoff alert fails; you may judge differently.
+Sources: Strategy & OKRs: Strategy for 2027; Customer Context Files: Nova Realty; Customer Context Files: BrightSmile Dental Group; Principles: P1; Decision Rules: R2
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-2,BL-02,84,,FALSE,"AI Score: 84/100 (Strategic 36 · Customer 25 · Principles 13 · Effort 10)
+Why: Reminders were promised to Vida in the Sep 3 sales call, so they are sold scope not delivered (second request Nov 18, renewal Jan 10); BrightSmile (High risk) also asked. They target the no-show goal (18% to 12%) and the clinic churn KR.
+Sources: Customer Context Files: Vida Family Clinic; Principles: P5; Strategy & OKRs: O1-KR1.1; Backlog: REL-2
+Confidence: high
+Recommended for Sprint 25 (18 of 18 points).
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-9,BL-09,82,,FALSE,"AI Score: 82/100 (Strategic 30 · Customer 29 · Principles 13 · Effort 10)
+Why: UrbanThreads (High risk, $2,100, renewal Jan 5, usage down 42% in 6 weeks) was sold order status in August and it has been pending since October. FreshCart also asks, but it was not sold to them.
+Sources: Customer Context Files: UrbanThreads; Customer Context Files: FreshCart Market; Principles: P5; Decision Rules: R3
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-21,A-002,74,,TRUE,"AI Score: 74/100 (Strategic 36 · Customer 25 · Principles 13 · Effort 0)
+Why: This approved follow-up covers BrightSmile (High risk, $2,400) and asks for the case number, as §7 requires for complaints without one. The engineering fix is already REL-1, and this task has no effort estimate.
+Sources: Decision Rules: §7; Customer Context Files: BrightSmile Dental Group; Strategy & OKRs: O1-KR1.1; Principles: P7
+Needs info: effort estimate (points) (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-16,BL-16,69,,FALSE,"AI Score: 69/100 (Strategic 33 · Customer 13 · Principles 10 · Effort 13)
+Why: A 30% usage drop is the Portfolio's high-risk trigger, and UrbanThreads fell 42% in 6 weeks with no recorded follow-up. The alert helps Customer Success catch churn earlier; impact is indirect because the request is internal.
+Sources: Customer Portfolio: churn risk definitions; Customer Context Files: UrbanThreads; Strategy & OKRs: Strategy for 2027
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-10,BL-10,68,,FALSE,"AI Score: 68/100 (Strategic 36 · Customer 10 · Principles 12 · Effort 10)
+Why: Seeing who changed a prompt and rolling back a bad change speeds AI adjustments, which is KR3.2 (median 5 days to 2 days). Customer impact is indirect, from Delivery's faster fixes.
+Sources: Strategy & OKRs: O3-KR3.2; Principles: P1; Principles: P7; Backlog: REL-10
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-13,BL-13,66,,FALSE,"AI Score: 66/100 (Strategic 34 · Customer 10 · Principles 12 · Effort 10)
+Why: A shared dated checklist helps new accounts go live faster, which supports KR1.2 (90% of new clinic accounts live within 14 days, today 61%). It also keeps pending items written down; impact on customers is indirect.
+Sources: Strategy & OKRs: O1-KR1.2; Principles: P7; Backlog: REL-13
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-17,BL-17,64,,FALSE,"AI Score: 64/100 (Strategic 34 · Customer 9 · Principles 8 · Effort 13)
+Why: An in-portal Growth-to-Scale offer supports KR2.2 (15 accounts upgraded) and net revenue retention. It is internal and small at 3 points, but customer impact is indirect.
+Sources: Strategy & OKRs: O2-KR2.2; Strategy & OKRs: O2-KR2.1; Backlog: REL-17
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-4,BL-04,64,,FALSE,"AI Score: 64/100 (Strategic 38 · Customer 11 · Principles 10 · Effort 5)
+Why: Reusable n8n/Make templates move integrations off engineering, which is KR3.1 (40% to 70%) and the 'scale without hiring' strategy. At 8 points it is the largest of the internal items, and its customer impact is indirect.
+Sources: Strategy & OKRs: O3-KR3.1; Strategy & OKRs: Strategy for 2027; Team Capacity: Sprint 25
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-15,BL-15,57,,FALSE,"AI Score: 57/100 (Strategic 18 · Customer 24 · Principles 10 · Effort 5)
+Why: Four accounts ask (BrightSmile, Vida, Nova, FreshCart; about $4,970 combined MRR), but no Q1 KR depends on it and it is 8 points. I read voice notes as WhatsApp audio, not the excluded voice-call channel.
+Sources: Customer Context Files: BrightSmile Dental Group; Customer Context Files: Vida Family Clinic; Customer Context Files: Nova Realty; Customer Context Files: FreshCart Market; Strategy & OKRs: Not doing
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-3,BL-03,54,,FALSE,"AI Score: 54/100 (Strategic 24 · Customer 17 · Principles 8 · Effort 5)
+Why: Harbor Homes (Scale, $1,900, Low risk) asked about two-way sync and is open to paying, and Nova also requested it, which supports expansion (O2). It was not in Harbor's sold scope and is 8 points; any pricing goes to Customer Success, not from the AI.
+Sources: Customer Context Files: Harbor Homes Realty; Strategy & OKRs: O2-KR2.1; Decision Rules: §7; Principles: P5
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-11,BL-11,41,,FALSE,"AI Score: 41/100 (Strategic 8 · Customer 14 · Principles 6 · Effort 13)
+Why: Only FreshCart ($990, Medium risk) requests it, and self-serve invoices would not fix its double charge or the payment-link incident. FreshCart mentioned a lawyer on Nov 24, which Decision Rules §6 says to escalate to a human.
+Sources: Customer Context Files: FreshCart Market; Decision Rules: §6
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-14,BL-14,38,,FALSE,"AI Score: 38/100 (Strategic 14 · Customer 10 · Principles 4 · Effort 10)
+Why: Only Harbor Homes (Low risk, $1,900) asks, and lead scoring is an upsell outside its sold scope. Principle P3 says a single-account request waits.
+Sources: Customer Context Files: Harbor Homes Realty; Principles: P3; Strategy & OKRs: Not doing
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-18,BL-18,34,,FALSE,"AI Score: 34/100 (Strategic 12 · Customer 11 · Principles 6 · Effort 5)
+Why: Summit Prep Academy and Lumen Lingua ask; their combined MRR is about $1,089 (Portfolio total minus the six accounts with context files), and neither is one of the two high-risk accounts. No Q1 KR covers broadcasts, and it is 8 points.
+Sources: Customer Portfolio: totals; Customer Portfolio: churn risk definitions; Team Capacity: Sprint 25
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-8,BL-08,29,,FALSE,"AI Score: 29/100 (Strategic 2 · Customer 10 · Principles 4 · Effort 13)
+Why: BrightSmile's branding is explicitly not sold, and it is a single-customer feature, which falls under 'Not doing this quarter'. The account is High risk ($2,400), but its real problem is wrong prices, covered by REL-1.
+Sources: Strategy & OKRs: Not doing; Customer Context Files: BrightSmile Dental Group; Principles: P3; Principles: P5
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-12,BL-12,19,,FALSE,"AI Score: 19/100 (Strategic 5 · Customer 6 · Principles 3 · Effort 5)
+Why: Only Lumen Lingua asks (at most about $1,089 MRR, not High risk), no Q1 KR applies, and it is 8 points. Principle P3 says a single-account request waits.
+Sources: Customer Portfolio: totals; Customer Portfolio: churn risk definitions; Principles: P3; Strategy & OKRs: Not doing
+Confidence: medium
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-20,BL-20,19,,TRUE,"AI Score: 19/100 (Strategic 2 · Customer 0 · Principles 2 · Effort 15)
+Why: No requester is recorded, so customer impact cannot be assessed and was scored 0. At 2 points the effort is small, but nothing links it to a KR.
+Sources: Decision Rules: §4; Backlog: REL-20
+Needs info: requesting customers, customer impact (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-6,BL-06,15,,FALSE,"AI Score: 15/100 (Strategic 0 · Customer 12 · Principles 3 · Effort 0)
+Why: Instagram DM is a new channel, which is on the 'Not doing this quarter' list, and UrbanThreads did not buy it. At 13 points it would also need splitting.
+Sources: Strategy & OKRs: Not doing; Customer Context Files: UrbanThreads; Team Capacity: Sprint 25
+Confidence: high
+— Decision Copilot. AI recommendation; the Head of Product decides."
+run-36,claude-sonnet-5-5,REL-19,BL-19,8,,TRUE,"AI Score: 8/100 (Strategic 6 · Customer 0 · Principles 2 · Effort 0)
+Why: It has no recorded requester and no effort estimate, so impact and effort cannot be scored. Scores shown reflect only the little data available.
+Sources: Decision Rules: §4; Backlog: REL-19
+Needs info: requesting customers, customer impact, effort estimate (confidence: low)
+— Decision Copilot. AI recommendation; the Head of Product decides."

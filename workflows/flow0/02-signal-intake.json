@@ -1,0 +1,875 @@
+{
+  "name": "02 - Signal intake",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "12hrekGQszbfdwLWnciqOj50hFYZU2of6XMgDPyNZUH4"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -784,
+        -1104
+      ],
+      "id": "e3edcaf7-1e73-49f5-aad7-53f1ce91685a",
+      "name": "Doc 02 Portfolio",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "11OqP4DFHOY7xshvZN2Bg0zvf5z_fc9vSYzqC4bOE6zk"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -624,
+        -1104
+      ],
+      "id": "c2b3d4ea-0a22-4951-8a7e-66e425965f47",
+      "name": "Doc 05 Rules",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1UEf7aabOSnOFe4RIn9zFye0U5BI94fxRbkyVuJDCu_I"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -1104
+      ],
+      "id": "b24118e5-7a87-4d6a-be16-87b2321736d1",
+      "name": "Doc 06 Customers",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {
+          "jql": "project = REL ORDER BY created ASC"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -880
+      ],
+      "id": "7384eaa9-fa41-459e-ade0-215c100b1340",
+      "name": "Jira Backlog",
+      "executeOnce": true,
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -960,
+        -928
+      ],
+      "id": "ce20f59a-3800-4b7f-9856-96fc1b471207",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1250113979,
+          "mode": "list",
+          "cachedResultName": "Signals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1250113979"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "new"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        -1104
+      ],
+      "id": "5e9444d2-7cb8-4216-bea8-c7ef47b70eb3",
+      "name": "Signals: new",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Build intake request\"  (Code node, mode: Run Once for All Items)\n// Joins the rules, the customer files, the backlog and the new WhatsApp messages into one request.\n\nconst MODEL = 'claude-haiku-5-5'; // tests. For the demo and evals use 'claude-sonnet-5-5'\n\nconst SYSTEM = \"You are the intake triage of Decision Copilot at Relaya. You read customer WhatsApp messages and decide what each one is, who owns it and what should happen next. You recommend; humans approve and reply.\\n\\nFOR EACH MESSAGE\\n- category: exactly one of \\\"Bug\\\", \\\"AI adjustment\\\", \\\"Feature request\\\", \\\"Billing\\\", \\\"Churn risk\\\", \\\"Other\\\".\\n  - Bug: the product or platform fails: outages, leads not arriving, double booking, data sent to the wrong person, or wrong data caused by a product limitation already in the backlog (for example prices read from prompt text instead of the price table).\\n  - AI adjustment: a change only to the agent's own content, tone, information or flow (for example opening hours, wording), or finishing a setup that Delivery can do without engineering.\\n  - Feature request: a capability the product does not have yet, including capabilities that were sold but are not built yet (then set in_sold_scope to \\\"yes\\\").\\n  - Billing: invoices, charges, payments.\\n  - Churn risk: only when the message itself shows it: a threat to cancel, a competitor, a lawyer or a consumer agency. An account's risk level alone is not this category.\\n  - Other: questions, thanks, price or cost questions.\\n- team and tool: follow Decision Rules \\u00a78 exactly. tool is only \\\"Jira\\\" or \\\"Trello\\\".\\n- summary: one sentence, at most 20 words, in English.\\n- escalate: true only for the cases in Decision Rules \\u00a76; then give escalation_reason. Otherwise false and \\\"\\\".\\n- in_sold_scope: \\\"yes\\\", \\\"no\\\" or \\\"unknown\\\", checking the Customer Context File. Use \\\"unknown\\\" when the account has no context file.\\n- linked_item: the Jira key (for example \\\"REL-9\\\") of the backlog item this message is about, or null.\\n- action_needed: false only when no one needs to do anything (for example a thank-you).\\n- proposed_action: one imperative sentence for the owning team. Follow Decision Rules \\u00a77: a complaint without a lead or case number means asking for it; a price or cost question is routed to Customer Success and you never propose a price; never call something extra or out of scope if it is in the sold scope.\\n- priority: \\\"Urgent\\\" when escalate is true, otherwise \\\"High\\\", \\\"Normal\\\" or \\\"Low\\\".\\n\\nOUTPUT\\nReturn JSON only, no markdown, no text before or after, exactly in this shape:\\n{\\n  \\\"signals\\\": [\\n    {\\n      \\\"id\\\": \\\"S-001\\\",\\n      \\\"customer\\\": \\\"\\\",\\n      \\\"category\\\": \\\"\\\",\\n      \\\"team\\\": \\\"\\\",\\n      \\\"tool\\\": \\\"\\\",\\n      \\\"summary\\\": \\\"\\\",\\n      \\\"escalate\\\": false,\\n      \\\"escalation_reason\\\": \\\"\\\",\\n      \\\"in_sold_scope\\\": \\\"unknown\\\",\\n      \\\"linked_item\\\": null,\\n      \\\"action_needed\\\": true,\\n      \\\"proposed_action\\\": \\\"\\\",\\n      \\\"priority\\\": \\\"Normal\\\"\\n    }\\n  ]\\n}\\nInclude every message exactly once.\";\n\nconst text = node => {\n  const j = $(node).first().json;\n  return j.content ?? j.text ?? j.body ?? JSON.stringify(j);\n};\n\nconst context = [\n  ['Customer Portfolio', 'Doc 02 Portfolio'],\n  ['Decision Rules', 'Doc 05 Rules'],\n  ['Customer Context Files', 'Doc 06 Customers'],\n].map(([title, node]) => `<document title=\"${title}\">\\n${text(node)}\\n</document>`).join('\\n\\n');\n\nconst backlog = $('Jira Backlog').all()\n  .map(i => `${i.json.key}: ${i.json.fields?.summary || ''}`)\n  .join('\\n');\n\nconst signals = $('Signals: new').all()\n  .map(i => i.json)\n  .filter(r => String(r.status || '').toLowerCase() === 'new');\n\nif (signals.length === 0) {\n  throw new Error('No rows with status \"new\" in the Signals tab. Nothing to triage.');\n}\n\nconst messages = signals\n  .map(r => `[${r.id}] ${r.received_at} · ${r.customer} · ${r.author}\\n${r.message}`)\n  .join('\\n\\n');\n\nconst body = {\n  model: MODEL,\n  max_tokens: 32000,\n  system: SYSTEM,\n  messages: [{\n    role: 'user',\n    content: `<documents>\\n${context}\\n</documents>\\n\\n<backlog>\\n${backlog}\\n</backlog>\\n\\n<messages>\\n${messages}\\n</messages>\\n\\nTriage all ${signals.length} messages. Return JSON only.`,\n  }],\n};\n\nreturn [{ json: { body, signal_count: signals.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        -768
+      ],
+      "id": "f99e3977-aab0-4b7e-9815-b649e38c352d",
+      "name": "Build intake request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        -768
+      ],
+      "id": "ac7eeede-4fdb-4130-9463-97d1f23e6ba4",
+      "name": "Claude API",
+      "credentials": {
+        "anthropicApi": {
+          "id": "M41jLWmbJwpKt6JF",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Parse intake response\"  (Code node, mode: Run Once for All Items)\n// One item per message, with the rows ready for each destination.\n\nconst res = $input.first().json;\nif (res.stop_reason === 'max_tokens') {\n  throw new Error('Claude ran out of tokens before finishing. Raise max_tokens in \"Build intake request\".');\n}\nconst raw = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('');\nconst clean = raw.replace(/^```(json)?/i, '').replace(/```$/, '').trim();\n\nlet data;\ntry {\n  data = JSON.parse(clean);\n} catch (e) {\n  throw new Error('Claude did not return valid JSON. Start of the answer: ' + raw.slice(0, 300));\n}\n\nconst now = new Date().toISOString().slice(0, 16).replace('T', ' ');\nconst original = Object.fromEntries($('Signals: new').all().map(i => [i.json.id, i.json]));\n\n// Routing is a fixed rule (Decision Rules §8), so the code applies it, not the AI\nconst ROUTE = {\n  'Bug': ['Engineering', 'Jira'],\n  'AI adjustment': ['Delivery', 'Jira'],\n  'Feature request': ['Product', 'Jira'],\n  'Billing': ['Finance', 'Trello'],\n  'Churn risk': ['Customer Success', 'Trello'],\n  'Other': ['Customer Success', 'Trello'],\n};\n\nreturn (data.signals || []).map((s, n) => {\n  const row = original[s.id] || {};\n  [s.team, s.tool] = ROUTE[s.category] || ['Customer Success', 'Trello'];\n  const isEvidence = s.category === 'Feature request' && !!s.linked_item;\n  // Evidence alone is enough for a plain feature request. But if it was sold and not delivered,\n  // or it must escalate, someone still has to act, so it also goes to approval.\n  const needsApproval = s.action_needed && (!isEvidence || s.in_sold_scope === 'yes' || s.escalate);\n\n  return {\n    json: {\n      signal_row: {\n        id: s.id,\n        status: 'processed',\n        category: s.category,\n        team: s.team,\n        summary: s.summary,\n        escalate: s.escalate ? 'TRUE' : 'FALSE',\n        processed_at: now,\n      },\n      timeline_row: {\n        date: row.received_at || now,\n        customer: s.customer,\n        source_id: s.id,\n        category: s.category,\n        summary: s.summary,\n        linked_item: s.linked_item || '',\n      },\n      approval_row: needsApproval ? {\n        id: 'A-' + s.id.replace('S-', ''),\n        created_at: now,\n        source_id: s.id,\n        customer: s.customer,\n        category: s.category,\n        proposed_action: s.proposed_action + (s.escalate ? ` [ESCALATION: ${s.escalation_reason}]` : ''),\n        team: s.team,\n        tool: s.tool,\n        priority: s.priority,\n        escalate: s.escalate ? 'TRUE' : 'FALSE',\n        status: 'pending',\n        decision_reason: '',\n        decided_by: '',\n        decided_at: '',\n        task_link: '',\n      } : null,\n      evidence: isEvidence ? {\n        issue_key: s.linked_item,\n        comment: `Customer signal ${s.id} · ${s.customer} · ${row.received_at || ''}\\n${s.summary}\\nIn sold scope: ${s.in_sold_scope}\\n— Decision Copilot intake.${needsApproval ? ' Follow-up task proposed for approval.' : ' Evidence only; no task created.'}`,\n      } : null,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -768
+      ],
+      "id": "9ce1b072-fde3-4ec9-a329-e126c88bee4b",
+      "name": "Parse intake response"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json.signal_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -960
+      ],
+      "id": "9b6c68b0-4f5c-4b12-95e5-3747d64a89d5",
+      "name": "Rows: Signals"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1250113979,
+          "mode": "list",
+          "cachedResultName": "Signals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1250113979"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "author",
+              "displayName": "author",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team",
+              "displayName": "team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -960
+      ],
+      "id": "5514a135-2b40-4bde-8434-b8b143dab7d6",
+      "name": "Sheets: update Signals.",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json.timeline_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        -800
+      ],
+      "id": "c08f17b6-d6c7-4a85-9df6-81bcac2b2cef",
+      "name": "Rows: Timeline"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 129057998,
+          "mode": "list",
+          "cachedResultName": "Customer Timeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=129057998"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linked_item",
+              "displayName": "linked_item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -800
+      ],
+      "id": "1c838ecc-a812-4815-b658-d8a3907a259d",
+      "name": "Sheets: add to Timeline",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().filter(i => i.json.approval_row).map(i => ({ json: i.json.approval_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        -656
+      ],
+      "id": "0bf925e1-03a6-46e9-b5d5-43d4e5954237",
+      "name": "Rows: Approvals"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1868983635,
+          "mode": "list",
+          "cachedResultName": "Approvals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1868983635"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "proposed_action",
+              "displayName": "proposed_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team",
+              "displayName": "team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision_reason",
+              "displayName": "decision_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "task_link",
+              "displayName": "task_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -656
+      ],
+      "id": "79d9470d-bae4-46b6-b3fa-4d0f63f582a9",
+      "name": "Sheets: add to Approvals",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().filter(i => i.json.evidence).map(i => ({ json: i.json.evidence }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        -496
+      ],
+      "id": "8c1c73ac-6c88-4251-946e-f86786294d79",
+      "name": "Rows: Evidence"
+    },
+    {
+      "parameters": {
+        "resource": "issueComment",
+        "issueKey": "={{ $json.issue_key }}",
+        "comment": "={{ $json.comment }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -480
+      ],
+      "id": "b5856e02-be64-4652-a32d-c0095377d351",
+      "name": "Jira: add evidence",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Doc 05 Rules": {
+      "main": [
+        [
+          {
+            "node": "Doc 06 Customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 06 Customers": {
+      "main": [
+        [
+          {
+            "node": "Signals: new",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Doc 02 Portfolio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 02 Portfolio": {
+      "main": [
+        [
+          {
+            "node": "Doc 05 Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signals: new": {
+      "main": [
+        [
+          {
+            "node": "Jira Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira Backlog": {
+      "main": [
+        [
+          {
+            "node": "Build intake request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build intake request": {
+      "main": [
+        [
+          {
+            "node": "Claude API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude API": {
+      "main": [
+        [
+          {
+            "node": "Parse intake response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse intake response": {
+      "main": [
+        [
+          {
+            "node": "Rows: Signals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rows: Timeline",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rows: Approvals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rows: Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Signals": {
+      "main": [
+        [
+          {
+            "node": "Sheets: update Signals.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Timeline": {
+      "main": [
+        [
+          {
+            "node": "Sheets: add to Timeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Approvals": {
+      "main": [
+        [
+          {
+            "node": "Sheets: add to Approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Evidence": {
+      "main": [
+        [
+          {
+            "node": "Jira: add evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "793dfd42-8a97-4b67-a97c-ae34eda4be40",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "768ae9a469533625e10494310ad508cdc8248f70272cfa395e78b56821e88b10"
+  },
+  "nodeGroups": [],
+  "id": "WiWj1U0g0CQWATYe",
+  "tags": [],
+  "pinData": {}
+}

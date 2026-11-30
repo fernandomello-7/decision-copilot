@@ -1,0 +1,571 @@
+{
+  "name": "01 - Prioritize backlog",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        -112
+      ],
+      "id": "032b05b3-1bf3-4e07-850d-f0d7cea35554",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1xuYLYCJWlzYgzQHCRZPjoew-r_Q29eZhPjuChwglqw0"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -624,
+        -112
+      ],
+      "id": "16284390-bf7a-4fd3-a15f-953593342680",
+      "name": "Doc 01 Strategy",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "12hrekGQszbfdwLWnciqOj50hFYZU2of6XMgDPyNZUH4"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        -112
+      ],
+      "id": "6fad9725-6786-4cda-a3ff-84911e38b73a",
+      "name": "Doc 02 Portfolio",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1Qga2-1ySb66OzNDdtfSisQcib4ReSK7rqQ9SpmbRi64"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        -112
+      ],
+      "id": "6c74fd3e-98c4-4a82-825d-e210f7c6bd19",
+      "name": "Doc 03 Principles",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1LlmiAwjjLV2L7ZJsOMLNttFsd-Eg-Bbj4A3zAsgpDoA"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        -112
+      ],
+      "id": "80f8a017-bed2-472d-8e37-c88b4b9e53f9",
+      "name": "Doc 04 Capacity",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "11OqP4DFHOY7xshvZN2Bg0zvf5z_fc9vSYzqC4bOE6zk"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        128,
+        -112
+      ],
+      "id": "9fbb4ae8-f3b5-4d7a-9b90-852b748b0aee",
+      "name": "Doc 05 Rules",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1UEf7aabOSnOFe4RIn9zFye0U5BI94fxRbkyVuJDCu_I"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -112
+      ],
+      "id": "3c05fc0d-06d1-48a6-bdd3-6036a7222286",
+      "name": "Doc 06 Customers",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {
+          "jql": "project = REL AND issuetype = 10004 ORDER BY created ASC"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        512,
+        80
+      ],
+      "id": "a24d9f47-a53e-4f9f-b97d-3316d3e2e50f",
+      "name": "Jira Backlog",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Build Claude request\"  (Code node, mode: Run Once for All Items)\n// Joins the 6 context docs + the Jira backlog into one request for Claude.\n\nconst MODEL = 'claude-sonnet-5-5'; // demo and evals. For cheaper tests use 'claude-haiku-5-5'\n\nconst SYSTEM = \"You are Decision Copilot, a prioritization assistant for the Head of Product at Relaya. You recommend; the Head of Product decides.\\n\\nTASK\\nScore every backlog item from 0 to 100 using ONLY the rubric and the documents provided. Then recommend which items should enter the next sprint.\\n\\nSCORING (Decision Rules \\u00a72)\\n- strategic_fit: 0 to 40 (Strategy & OKRs, including the \\\"Not doing this quarter\\\" list)\\n- customer_impact: 0 to 30 (MRR and churn risk of requesting accounts, number of requesters, sold scope not yet delivered)\\n- principles: 0 to 15 (Principles P1 to P7)\\n- effort_fit: 0 to 15 (smaller effort fits better; above 8 points must be split)\\n- score = the sum of the four.\\n\\nRULES\\n1. Apply the conflict hierarchy in Decision Rules \\u00a71. R1 and R2 are hard overrides: set \\\"override\\\" to \\\"R1\\\" or \\\"R2\\\" and rank those items first, whatever the score. Otherwise \\\"override\\\" is null.\\n2. Every claim in a rationale must be backed by a source in the format \\\"Document: section\\\", for example \\\"Strategy & OKRs: O1-KR1.1\\\" or \\\"Customer Context Files: UrbanThreads\\\". Cite only what the document actually says.\\n3. Missing data (Decision Rules \\u00a74): if an item has no requesting customers, no impact or no effort estimate, do NOT invent them. Set \\\"needs_info\\\" to true, list what is missing in \\\"missing\\\", and set \\\"confidence\\\" to \\\"low\\\".\\n4. Use the tie-breakers in Decision Rules \\u00a73.\\n5. Recommended sprint: choose items that fit the free engineering capacity in Team Capacity (18 points), honoring overrides first and then score order. Never exceed the capacity. Skip items marked needs_info.\\n6. Rationale: at most 2 sentences, plain English, specific (names, numbers).\\n7. Internal requests (\\\"Requested by: Internal: ...\\\") are valid requesters. Do NOT mark them needs_info for having no customer. Score their customer_impact from the indirect effect on customers described in the documents (at most 15 of 30).\\n8. Every account in the Customer Portfolio table has MRR and churn risk, including accounts without a Customer Context File (for example Lumen Lingua and Summit Prep Academy). Look them up in the Customer Portfolio before saying any data is missing.\\n\\nOUTPUT\\nReturn JSON only, no markdown, no text before or after, exactly in this shape:\\n{\\n  \\\"items\\\": [\\n    {\\n      \\\"key\\\": \\\"REL-1\\\",\\n      \\\"backlog_id\\\": \\\"BL-01\\\",\\n      \\\"score\\\": 0,\\n      \\\"breakdown\\\": { \\\"strategic_fit\\\": 0, \\\"customer_impact\\\": 0, \\\"principles\\\": 0, \\\"effort_fit\\\": 0 },\\n      \\\"override\\\": null,\\n      \\\"rationale\\\": \\\"\\\",\\n      \\\"sources\\\": [\\\"\\\"],\\n      \\\"needs_info\\\": false,\\n      \\\"missing\\\": [],\\n      \\\"confidence\\\": \\\"high\\\"\\n    }\\n  ],\\n  \\\"recommended_sprint\\\": { \\\"keys\\\": [\\\"\\\"], \\\"total_points\\\": 0, \\\"why\\\": \\\"\\\" }\\n}\\nInclude every backlog item exactly once in \\\"items\\\".\";\n\nconst docs = [\n  ['Strategy & OKRs', 'Doc 01 Strategy'],\n  ['Customer Portfolio', 'Doc 02 Portfolio'],\n  ['Principles', 'Doc 03 Principles'],\n  ['Team Capacity', 'Doc 04 Capacity'],\n  ['Decision Rules', 'Doc 05 Rules'],\n  ['Customer Context Files', 'Doc 06 Customers'],\n];\n\nconst context = docs\n  .map(([title, node]) => {\n    const j = $(node).first().json;\n    const text = j.content ?? j.text ?? j.body ?? JSON.stringify(j); // works whatever the field is called\n    return `<document title=\"${title}\">\\n${text}\\n</document>`;\n  })\n  .join('\\n\\n');\n\n// Jira can return the description as text (API v2) or as a rich-text object (API v3)\nfunction adfToText(n) {\n  if (!n) return '';\n  if (typeof n === 'string') return n;\n  if (n.type === 'text') return n.text || '';\n  const inner = (n.content || []).map(adfToText).join('');\n  return ['paragraph', 'heading', 'listItem'].includes(n.type) ? inner + '\\n' : inner;\n}\n\nconst issues = $input.all().map(i => ({\n  key: i.json.key,\n  summary: i.json.fields?.summary || '',\n  description: adfToText(i.json.fields?.description).trim(),\n}));\n\nconst backlog = issues\n  .map(b => `### ${b.key}: ${b.summary}\\n${b.description}`)\n  .join('\\n\\n');\n\nconst body = {\n  model: MODEL,\n  max_tokens: 32000, // room for the model's thinking + the JSON answer\n  system: SYSTEM,\n  messages: [{\n    role: 'user',\n    content: `<documents>\\n${context}\\n</documents>\\n\\n<backlog>\\n${backlog}\\n</backlog>\\n\\nScore all ${issues.length} backlog items. Return JSON only.`,\n  }],\n};\n\nreturn [{ json: { body, item_count: issues.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        304
+      ],
+      "id": "5203bcd9-a38f-48d3-9660-becb6e8ac0bd",
+      "name": "Build Claude request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        704,
+        304
+      ],
+      "id": "8d86562d-eccc-4e69-9706-d1c5e7e25842",
+      "name": "Claude API",
+      "credentials": {
+        "anthropicApi": {
+          "id": "M41jLWmbJwpKt6JF",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Parse Claude response\"  (Code node, mode: Run Once for All Items)\n// Turns Claude's JSON into one n8n item per Jira issue, with the comment text ready.\n\nconst res = $input.first().json;\nif (res.stop_reason === 'max_tokens') {\n  throw new Error('Claude ran out of tokens before finishing. Raise max_tokens in \"Build Claude request\".');\n}\n// The answer can start with a \"thinking\" block; we want the \"text\" block\nconst raw = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('');\nconst clean = raw.replace(/^```(json)?/i, '').replace(/```$/, '').trim();\n\nlet data;\ntry {\n  data = JSON.parse(clean);\n} catch (e) {\n  throw new Error('Claude did not return valid JSON. Start of the answer: ' + raw.slice(0, 300));\n}\n\nconst sprint = data.recommended_sprint || {};\nconst inSprint = new Set(sprint.keys || []);\n\nreturn (data.items || []).map(it => {\n  const b = it.breakdown || {};\n  const lines = [\n    `AI Score: ${it.score}/100 (Strategic ${b.strategic_fit} · Customer ${b.customer_impact} · Principles ${b.principles} · Effort ${b.effort_fit})`,\n    it.override ? `Override: ${it.override} (Decision Rules §1)` : null,\n    `Why: ${it.rationale}`,\n    `Sources: ${(it.sources || []).join('; ')}`,\n    it.needs_info ? `Needs info: ${(it.missing || []).join(', ')} (confidence: low)` : `Confidence: ${it.confidence}`,\n    inSprint.has(it.key) ? `Recommended for Sprint 25 (${sprint.total_points} of 18 points).` : null,\n    '— Decision Copilot. AI recommendation; the Head of Product decides.',\n  ].filter(Boolean);\n\n  return {\n    json: {\n      key: it.key,\n      backlog_id: it.backlog_id,\n      score: it.score,\n      override: it.override,\n      needs_info: it.needs_info,\n      in_recommended_sprint: inSprint.has(it.key),\n      comment: lines.join('\\n'),\n      sprint_why: sprint.why,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        304
+      ],
+      "id": "04cb2866-69b5-4b1c-982d-bd3aa618a300",
+      "name": "Parse Claude response"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "issueKey": "={{ $json.key }}",
+        "updateFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "value": "customfield_10043",
+                  "mode": "list",
+                  "cachedResultName": "AI Score"
+                },
+                "fieldValue": "={{ $json.score }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        976,
+        544
+      ],
+      "id": "98de4352-e8bd-436b-9b71-81ba57969970",
+      "name": "Jira: set AI Score",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "issueComment",
+        "issueKey": "={{ $('Parse Claude response').item.json.key }}",
+        "comment": "={{ $('Parse Claude response').item.json.comment }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        656,
+        560
+      ],
+      "id": "6fdbeeb1-57e4-4512-a878-852d5b6ec8d7",
+      "name": "Jira: add rationale",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const run = 'run-' + $execution.id;\nconst model = $('Build Claude request').first().json.body.model;\nreturn $input.all().map(i => ({ json: {\n  run, model,\n  key: i.json.key,\n  backlog_id: i.json.backlog_id,\n  score: i.json.score,\n  override: i.json.override || '',\n  needs_info: i.json.needs_info ? 'TRUE' : 'FALSE',\n  rationale: i.json.comment,\n}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        -16
+      ],
+      "id": "ab3f256d-a280-4c25-b6ae-1fc7eea05ca2",
+      "name": "Rows: eval"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 784943621,
+          "mode": "list",
+          "cachedResultName": "Eval runs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=784943621"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run",
+              "displayName": "run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "backlog_id",
+              "displayName": "backlog_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "override",
+              "displayName": "override",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "needs_info",
+              "displayName": "needs_info",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rationale",
+              "displayName": "rationale",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        -304
+      ],
+      "id": "ec73385f-eed1-4eab-99b7-844cc81981d2",
+      "name": "Sheets: add eval run",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Doc 01 Strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 01 Strategy": {
+      "main": [
+        [
+          {
+            "node": "Doc 02 Portfolio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 02 Portfolio": {
+      "main": [
+        [
+          {
+            "node": "Doc 03 Principles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 03 Principles": {
+      "main": [
+        [
+          {
+            "node": "Doc 04 Capacity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 04 Capacity": {
+      "main": [
+        [
+          {
+            "node": "Doc 05 Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 05 Rules": {
+      "main": [
+        [
+          {
+            "node": "Doc 06 Customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 06 Customers": {
+      "main": [
+        [
+          {
+            "node": "Jira Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira Backlog": {
+      "main": [
+        [
+          {
+            "node": "Build Claude request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Claude request": {
+      "main": [
+        [
+          {
+            "node": "Claude API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude API": {
+      "main": [
+        [
+          {
+            "node": "Parse Claude response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Claude response": {
+      "main": [
+        [
+          {
+            "node": "Jira: set AI Score",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rows: eval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira: set AI Score": {
+      "main": [
+        [
+          {
+            "node": "Jira: add rationale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: eval": {
+      "main": [
+        [
+          {
+            "node": "Sheets: add eval run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1846e392-941b-484f-bb71-36494aadbbde",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "768ae9a469533625e10494310ad508cdc8248f70272cfa395e78b56821e88b10"
+  },
+  "nodeGroups": [],
+  "id": "OWOYMFsFZbcMtlMm",
+  "tags": [],
+  "pinData": {}
+}

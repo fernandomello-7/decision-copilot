@@ -13,6 +13,8 @@ As of: November 26, 2026 · Owner: Head of Product. When these rules conflict wi
 
 R1 and R2 are hard overrides: they rank above any other item, whatever the score. R3 to R6 feed the scores below.
 
+Clarification (Head of Product, Nov 30, 2026): R2 applies only when the agent is down or leads do not reach Relaya at all. A silent after-hours handoff failure (leads are captured but no human is notified) is a high-priority bug scored normally, not an override.
+
 ## 2. Scoring rubric (0 to 100)
 
 | Criterion | Weight | Source document |

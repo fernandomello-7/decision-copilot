@@ -1,0 +1,657 @@
+{
+  "name": "03 - Approval to task",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -848,
+        -224
+      ],
+      "id": "1731173d-ee17-4cee-8cde-6de043af9e27",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1868983635,
+          "mode": "list",
+          "cachedResultName": "Approvals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1868983635"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -656,
+        -224
+      ],
+      "id": "f9eb243b-6a99-443d-993c-583f84dcb787",
+      "name": "Approvals: all",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Decisions to process\"  (Code node, mode: Run Once for All Items)\n// Takes the rows the Head of Product decided in the Approvals tab and prepares each one.\n// Only rows with status approved/rejected AND a written reason are processed:\n// a decision without a reason is not logged (product rule: every decision records its \"why\").\n\nconst TRELLO_LISTS = {               // Relaya – Team Tasks board\n  'Customer Success': '6b0838ff08e0b541cd02e461', // list \"CS\"\n  'Finance': '6b083904608b13e222f4eda3',          // list \"Finance\"\n};\nconst DUE_DAYS = { Urgent: 1, High: 3, Normal: 7, Low: 14 }; // scheduling rule\n\nconst rows = $input.all().map(i => i.json);\nconst decided = rows.filter(r =>\n  ['approved', 'rejected'].includes(String(r.status || '').trim().toLowerCase()) &&\n  String(r.decision_reason || '').trim() !== ''\n);\n\nif (decided.length === 0) {\n  throw new Error('No decided rows with a reason. In Approvals, set status to approved or rejected and write the decision_reason.');\n}\n\nreturn decided.map(r => {\n  const status = String(r.status).trim().toLowerCase();\n  const due = new Date(Date.now() + (DUE_DAYS[r.priority] || 7) * 86400000).toISOString().slice(0, 10);\n  const dueAt = `${due}T15:00:00.000Z`; // 12:00 in São Paulo, so the date never shifts a day\n  const route = status === 'rejected' ? 'rejected' : (String(r.tool).toLowerCase() === 'trello' ? 'trello' : 'jira');\n\n  return {\n    json: {\n      ...r,\n      status,\n      route,\n      due_date: dueAt,\n      trello_list_id: TRELLO_LISTS[r.team] || TRELLO_LISTS['Customer Success'],\n      task_title: `[${r.id}] ${String(r.proposed_action).replace(/\\s*\\[ESCALATION:.*\\]$/, '').slice(0, 120)}`,\n      task_description:\n        `Customer: ${r.customer}\\nSource signal: ${r.source_id} (${r.category})\\nTeam: ${r.team} · Priority: ${r.priority} · Due: ${due}\\n\\n` +\n        `Action: ${r.proposed_action}\\n\\nApproved by: ${r.decided_by || 'Head of Product'}\\nReason: ${r.decision_reason}\\n` +\n        `— Created by Decision Copilot after PM approval.`,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        -368
+      ],
+      "id": "9c20e40d-a4c1-4cd9-9720-71fe53a26e47",
+      "name": "Decisions to process"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "jira",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3e135ed0-4f2f-4f0a-9e0a-4d076be95a7c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a544a88d-1d1b-4a12-8b9a-be51aff7f716",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "trello",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4f446a91-2909-49a4-86e1-04bcc6b358ac",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "rejected",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        -512
+      ],
+      "id": "a2965ac9-2aff-46fc-bd18-037159d55b43",
+      "name": "Route"
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10000",
+          "mode": "list",
+          "cachedResultName": "Relaya Product"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10003",
+          "mode": "list",
+          "cachedResultName": "Tarefa"
+        },
+        "summary": "={{ $json.task_title }}",
+        "additionalFields": {
+          "description": "={{ $json.task_description }}"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -672
+      ],
+      "id": "969a23d8-700a-4f72-9297-be378b56c77b",
+      "name": "Jira: create task",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "listId": "={{ $json.trello_list_id }}",
+        "name": "={{ $json.task_title }}",
+        "description": "={{ $json.task_description }}",
+        "additionalFields": {
+          "due": "={{ $json.due_date }}"
+        }
+      },
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -496
+      ],
+      "id": "ddb01a33-cec5-4956-9d0d-ca29eb58cf47",
+      "name": "Trello: create card.",
+      "credentials": {
+        "trelloApi": {
+          "id": "7asx2VRVm32396MR",
+          "name": "Trello account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Node: \"Build results\"  (Code node, mode: Run Once for Each Item)\n// Receives the item after the task was created (Jira or Trello) or after a rejection,\n// and prepares the Approvals update and the Decision Log row.\n\nconst d = $('Decisions to process').item.json;   // the original decision for this item\nconst out = $json;                               // what the previous node returned\n\nlet link = '';\nif (d.route === 'jira' && out.key) link = `https://relaya-demo.atlassian.net/browse/${out.key}`;\nif (d.route === 'trello') link = out.shortUrl || out.url || '';\n\nconst now = new Date().toISOString().slice(0, 16).replace('T', ' ');\nconst approved = d.status === 'approved';\n\nreturn {\n  json: {\n    approval_row: {\n      id: d.id,\n      status: approved ? 'done' : 'closed',\n      decided_by: d.decided_by || 'Head of Product',\n      decided_at: now,\n      task_link: link,\n    },\n    log_row: {\n      date: now,\n      decision: `${approved ? 'Approved' : 'Rejected'} ${d.id}: ${d.task_title.replace(/^\\[[^\\]]+\\]\\s*/, '')}`,\n      options: `Approve or reject the AI proposal for ${d.customer} (${d.category}, signal ${d.source_id})`,\n      deciding_criterion: d.decision_reason,\n      decided_by: d.decided_by || 'Head of Product',\n      link: link || d.source_id,\n    },\n  },\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        -240
+      ],
+      "id": "9d2b76ad-42f0-41cb-9142-530ce2212219",
+      "name": "Build results"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json.approval_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        -352
+      ],
+      "id": "1d0a1f6d-3a28-44cf-8a4b-cae17fc98d83",
+      "name": "Rows: Approvals"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1868983635,
+          "mode": "list",
+          "cachedResultName": "Approvals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1868983635"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "proposed_action",
+              "displayName": "proposed_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team",
+              "displayName": "team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision_reason",
+              "displayName": "decision_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "task_link",
+              "displayName": "task_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        -352
+      ],
+      "id": "8badc5ee-a44a-48de-a28b-9e12cfd8f032",
+      "name": "Sheets: update Approvals",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json.log_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        -64
+      ],
+      "id": "046b3e56-66cb-45cc-9744-9ca9d9243eb5",
+      "name": "Rows: Decision Log"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 269177497,
+          "mode": "list",
+          "cachedResultName": "Decision Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=269177497"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "options",
+              "displayName": "options",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deciding_criterion",
+              "displayName": "deciding_criterion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        -64
+      ],
+      "id": "90994f46-b68e-469c-9eff-eeaf2c3d031a",
+      "name": "Sheets: add to Decision Log",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Approvals: all",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approvals: all": {
+      "main": [
+        [
+          {
+            "node": "Decisions to process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decisions to process": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Jira: create task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trello: create card.",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trello: create card.": {
+      "main": [
+        [
+          {
+            "node": "Build results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira: create task": {
+      "main": [
+        [
+          {
+            "node": "Build results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build results": {
+      "main": [
+        [
+          {
+            "node": "Rows: Approvals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rows: Decision Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Approvals": {
+      "main": [
+        [
+          {
+            "node": "Sheets: update Approvals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: Decision Log": {
+      "main": [
+        [
+          {
+            "node": "Sheets: add to Decision Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e3f389dc-0ed0-4d2e-b0fa-ce8961114dd5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "768ae9a469533625e10494310ad508cdc8248f70272cfa395e78b56821e88b10"
+  },
+  "nodeGroups": [],
+  "id": "uqECTLoLI3hYRGbb",
+  "tags": [],
+  "pinData": {}
+}

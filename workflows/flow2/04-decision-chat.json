@@ -1,0 +1,643 @@
+{
+  "name": "04 - Decision chat",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -816,
+        -320
+      ],
+      "id": "ed1b06c6-46a6-432f-974a-de876bf30be7",
+      "name": "When chat message received",
+      "webhookId": "b605af0a-35a2-489a-9206-747cfc418f5e"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1xuYLYCJWlzYgzQHCRZPjoew-r_Q29eZhPjuChwglqw0"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -640,
+        -608
+      ],
+      "id": "ef45b922-bfc0-4da7-80c9-69cd090ea995",
+      "name": "Doc 01 Strategy",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "12hrekGQszbfdwLWnciqOj50hFYZU2of6XMgDPyNZUH4"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        -608
+      ],
+      "id": "83113954-d760-455d-9dfc-b99f1a1679a0",
+      "name": "Doc 02 Portfolio",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1Qga2-1ySb66OzNDdtfSisQcib4ReSK7rqQ9SpmbRi64"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        -608
+      ],
+      "id": "50482d66-c0ec-4c45-a0e3-1fa3a4b2248f",
+      "name": "Doc 03 Principles",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1LlmiAwjjLV2L7ZJsOMLNttFsd-Eg-Bbj4A3zAsgpDoA"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -144,
+        -608
+      ],
+      "id": "da49fa32-7d68-44da-9283-48da92799cf0",
+      "name": "Doc 04 Capacity",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "11OqP4DFHOY7xshvZN2Bg0zvf5z_fc9vSYzqC4bOE6zk"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        32,
+        -608
+      ],
+      "id": "51ad4e55-23b2-49e0-9cc6-6fa89e314067",
+      "name": "Doc 05 Rules",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1UEf7aabOSnOFe4RIn9zFye0U5BI94fxRbkyVuJDCu_I"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        208,
+        -608
+      ],
+      "id": "da16ab73-1a92-48a7-b5cd-4f1a8e2e73f0",
+      "name": "Doc 06 Customers",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "JgyHjJtXGdTNlWCh",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {
+          "jql": "project = REL ORDER BY created ASC"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        384,
+        -704
+      ],
+      "id": "6fcbb25f-de6e-4a4f-a4d7-a612fcf3d667",
+      "name": "Jira Backlog",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "8Q4Yk1cVQDIvPb3s",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Build chat request\"  (Code node, mode: Run Once for All Items)\n// Joins the question typed in the chat, the 6 context docs and the scored backlog.\n\nconst MODEL = 'claude-haiku-5-5'; // tests. For the demo use 'claude-sonnet-5-5'\n\nconst SYSTEM = \"You are Decision Copilot, the decision assistant of the Head of Product at Relaya. You answer prioritization and trade-off questions (\\\"A or B this sprint?\\\", \\\"what should we cut?\\\", \\\"why is X ranked above Y?\\\") using ONLY the documents and the backlog provided. You recommend; the Head of Product decides.\\n\\nHOW TO ANSWER\\nWrite a short decision memo in Markdown, in English, with these parts:\\n**Recommendation:** one sentence.\\n**Why:** 2 to 4 bullets. Each bullet ends with its source in brackets, for example [Strategy & OKRs: O1-KR1.1] or [Customer Context Files: UrbanThreads]. Cite only what the document says.\\n**Trade-off:** what we give up with this choice, in one or two bullets.\\n**What would change this:** one bullet with the fact that would flip the recommendation.\\n**Confidence:** high, medium or low.\\n\\nRULES\\n- Apply the Decision Rules: R1 and R2 overrides first, then the scoring rubric, the sprint capacity and the tie-breakers.\\n- Capacity math: start from the 18 free points, subtract the items that are R1 or R2 overrides FIRST (they always enter), and only then check whether the items asked about fit in what is left. Show the arithmetic.\\n- If the question needs data the documents do not have, say what is missing instead of guessing, and set confidence to low.\\n- Never propose prices or commercial terms (Principle P4).\\n- Keep the memo under 180 words.\\n\\nTASKS\\nOnly when the user explicitly asks to create, schedule or assign a task, or confirms one you suggested, fill proposed_task. Route it with Decision Rules \\u00a78: Engineering, Product or Delivery go to Jira; Customer Success and Finance go to Trello. The task is NOT created now: it goes to the Approvals queue and is created only after the Head of Product approves it. Say this in one sentence at the end of the memo. Otherwise proposed_task is null.\\n\\nOUTPUT\\nReturn JSON only, no text before or after:\\n{\\n  \\\"answer\\\": \\\"the memo in Markdown\\\",\\n  \\\"proposed_task\\\": null\\n}\\nor, when a task is requested:\\n{\\n  \\\"answer\\\": \\\"...\\\",\\n  \\\"proposed_task\\\": { \\\"customer\\\": \\\"\\\", \\\"proposed_action\\\": \\\"\\\", \\\"team\\\": \\\"\\\", \\\"tool\\\": \\\"Jira\\\", \\\"priority\\\": \\\"Normal\\\" }\\n}\";\n\nconst question = $('When chat message received').first().json.chatInput;\n\nconst text = node => {\n  const j = $(node).first().json;\n  return j.content ?? j.text ?? j.body ?? JSON.stringify(j);\n};\n\nconst context = [\n  ['Strategy & OKRs', 'Doc 01 Strategy'],\n  ['Customer Portfolio', 'Doc 02 Portfolio'],\n  ['Principles', 'Doc 03 Principles'],\n  ['Team Capacity', 'Doc 04 Capacity'],\n  ['Decision Rules', 'Doc 05 Rules'],\n  ['Customer Context Files', 'Doc 06 Customers'],\n].map(([title, node]) => `<document title=\"${title}\">\\n${text(node)}\\n</document>`).join('\\n\\n');\n\nfunction adfToText(n) {\n  if (!n) return '';\n  if (typeof n === 'string') return n;\n  if (n.type === 'text') return n.text || '';\n  const inner = (n.content || []).map(adfToText).join('');\n  return ['paragraph', 'heading', 'listItem'].includes(n.type) ? inner + '\\n' : inner;\n}\n\n// Backlog with the AI Score written by Flow 1 (custom field \"AI Score\")\nconst backlog = $('Jira Backlog').all()\n  .filter(i => /^\\[BL-/.test(i.json.fields?.summary || ''))\n  .map(i => {\n    const f = i.json.fields || {};\n    const score = f.customfield_10043 ?? 'not scored';\n    return `### ${i.json.key} · AI Score ${score}: ${f.summary}\\n${adfToText(f.description).trim()}`;\n  })\n  .join('\\n\\n');\n\nconst body = {\n  model: MODEL,\n  max_tokens: 16000,\n  system: SYSTEM,\n  messages: [{\n    role: 'user',\n    content: `<documents>\\n${context}\\n</documents>\\n\\n<backlog>\\n${backlog}\\n</backlog>\\n\\n<question>\\n${question}\\n</question>\\n\\nAnswer as a decision memo. Return JSON only.`,\n  }],\n};\n\nreturn [{ json: { body, question } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        -432
+      ],
+      "id": "58010a59-6e5d-436a-8c5e-ff91ed34bc9e",
+      "name": "Build chat request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        640,
+        -432
+      ],
+      "id": "3e7a769a-a5e1-4011-a145-c66b1efdc3ca",
+      "name": "Claude API",
+      "credentials": {
+        "anthropicApi": {
+          "id": "M41jLWmbJwpKt6JF",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Parse chat response\"  (Code node, mode: Run Once for All Items)\n// Reads Claude's JSON and, if a task was requested, prepares the Approvals row.\n\nconst res = $input.first().json;\nif (res.stop_reason === 'max_tokens') {\n  return [{ json: { answer: 'The answer was cut off. Please ask a shorter question.', has_task: false } }];\n}\nconst raw = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('');\nconst clean = raw.replace(/^```(json)?/i, '').replace(/```$/, '').trim();\n\nlet data;\ntry {\n  data = JSON.parse(clean);\n} catch (e) {\n  return [{ json: { answer: raw || 'I could not build an answer. Please try again.', has_task: false } }];\n}\n\nconst ROUTE = { 'Engineering': 'Jira', 'Product': 'Jira', 'Delivery': 'Jira', 'Customer Success': 'Trello', 'Finance': 'Trello' };\nconst t = data.proposed_task;\nconst now = new Date().toISOString().slice(0, 16).replace('T', ' ');\n\nreturn [{\n  json: {\n    answer: data.answer || '',\n    has_task: !!t,\n    approval_row: t ? {\n      id: 'C-' + Date.now().toString().slice(-6),\n      created_at: now,\n      source_id: 'chat',\n      customer: t.customer || '',\n      category: 'Chat decision',\n      proposed_action: t.proposed_action,\n      team: t.team,\n      tool: ROUTE[t.team] || 'Trello',\n      priority: t.priority || 'Normal',\n      escalate: 'FALSE',\n      status: 'pending',\n      decision_reason: '', decided_by: '', decided_at: '', task_link: '',\n    } : null,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        -224
+      ],
+      "id": "42cedc70-d9e8-481a-977b-9e00ce864b97",
+      "name": "Parse chat response"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ab096ea8-3b95-40e7-a42a-68cafd18f8b9",
+              "leftValue": "={{ $json.has_task }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        112,
+        -208
+      ],
+      "id": "6409a248-16ae-425d-bffe-9d123f29fd82",
+      "name": "Task requested?"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json.approval_row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -224
+      ],
+      "id": "330f902d-2acf-4b9a-984c-c015eb8e5447",
+      "name": "Rows: chat task"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8",
+          "mode": "list",
+          "cachedResultName": "Relaya – Decision Copilot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1868983635,
+          "mode": "list",
+          "cachedResultName": "Approvals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1INqoa9lttCao5TXfn2GnivYVW2t6XKbPeam2_-f1LN8/edit#gid=1868983635"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_id",
+              "displayName": "source_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "proposed_action",
+              "displayName": "proposed_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team",
+              "displayName": "team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision_reason",
+              "displayName": "decision_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "task_link",
+              "displayName": "task_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        -224
+      ],
+      "id": "2cb0d022-e653-4d79-ba85-82d215b01792",
+      "name": "Sheets: add chat task",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p7n2gEgdf6zwt98D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Chat reply\"  (Code node, mode: Run Once for All Items)\n// The last node: the chat shows the \"output\" field.\nconst p = $('Parse chat response').first().json;\nconst note = p.has_task ? `\\n\\n_Task ${p.approval_row.id} added to the Approvals queue (pending your approval)._` : '';\nreturn [{ json: { output: p.answer + note } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        16
+      ],
+      "id": "d3e9de1f-24de-424a-b20e-8c3c7b5db358",
+      "name": "Chat reply"
+    }
+  ],
+  "connections": {
+    "Doc 01 Strategy": {
+      "main": [
+        [
+          {
+            "node": "Doc 02 Portfolio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 02 Portfolio": {
+      "main": [
+        [
+          {
+            "node": "Doc 03 Principles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 03 Principles": {
+      "main": [
+        [
+          {
+            "node": "Doc 04 Capacity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 04 Capacity": {
+      "main": [
+        [
+          {
+            "node": "Doc 05 Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 05 Rules": {
+      "main": [
+        [
+          {
+            "node": "Doc 06 Customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc 06 Customers": {
+      "main": [
+        [
+          {
+            "node": "Jira Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Doc 01 Strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira Backlog": {
+      "main": [
+        [
+          {
+            "node": "Build chat request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build chat request": {
+      "main": [
+        [
+          {
+            "node": "Claude API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude API": {
+      "main": [
+        [
+          {
+            "node": "Parse chat response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse chat response": {
+      "main": [
+        [
+          {
+            "node": "Task requested?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task requested?": {
+      "main": [
+        [
+          {
+            "node": "Rows: chat task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows: chat task": {
+      "main": [
+        [
+          {
+            "node": "Sheets: add chat task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheets: add chat task": {
+      "main": [
+        [
+          {
+            "node": "Chat reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe156e7d-ba63-4ef3-94e0-211564d2d663",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "768ae9a469533625e10494310ad508cdc8248f70272cfa395e78b56821e88b10"
+  },
+  "nodeGroups": [],
+  "id": "QKK3UZz3VhlhuIaq",
+  "tags": [],
+  "pinData": {}
+}
