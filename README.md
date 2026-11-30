@@ -2,7 +2,7 @@
 
 **An AI copilot that helps product managers prioritize with the company's explicit criteria, explains every score with its source, and turns customer signals into approved tasks. AI recommends; the PM decides.**
 
-▶️ **3-minute demo:** [Loom link — add after recording]
+▶️ **5-minute demo:** [watch the video](https://drive.google.com/file/d/1f-G6u9W0DPZUpsHdFEPv_Bhg48uZdt4C/view)
 Built with n8n, the Claude API, Jira, Trello and Google Workspace, on a fictional B2B SaaS called Relaya.
 
 ---
